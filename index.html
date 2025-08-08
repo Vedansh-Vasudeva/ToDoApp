@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+    }
+    .container {
+      display: flex;
+      width: 100%;
+    }
+    .left-pane, .right-pane {
+      padding: 20px;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .left-pane {
+      width: 50%;
+      background-color: #f5f5f5;
+      border-right: 1px solid #ccc;
+    }
+    .right-pane {
+      width: 50%;
+    }
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      background: #fff;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .task.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .task button {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left pane -->
+    <div class="left-pane">
+      <h2>Tasks</h2>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- Right pane -->
+    <div class="right-pane">
+      <h2>Add Task</h2>
+      <form id="taskForm">
+        <label for="taskInput">Task:</label><br>
+        <input type="text" id="taskInput" required><br><br>
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    taskForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const taskText = taskInput.value.trim();
+      if (taskText === '') return;
+
+      const taskItem = document.createElement('div');
+      taskItem.className = 'task';
+
+      const taskContent = document.createElement('span');
+      taskContent.textContent = taskText;
+
+      const completeBtn = document.createElement('button');
+      completeBtn.textContent = '✓';
+      completeBtn.title = 'Mark as complete';
+      completeBtn.addEventListener('click', function () {
+        taskItem.classList.toggle('completed');
+      });
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '✕';
+      deleteBtn.title = 'Delete task';
+      deleteBtn.addEventListener('click', function () {
+        taskList.removeChild(taskItem);
+      });
+
+      taskItem.appendChild(taskContent);
+      taskItem.appendChild(completeBtn);
+      taskItem.appendChild(deleteBtn);
+
+      taskList.appendChild(taskItem);
+
+      taskInput.value = '';
+    });
+  </script>
+</body>
+</html>
